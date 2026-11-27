@@ -3,8 +3,9 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity en_signed_flags is
-    port (
-        x              : in  std_logic_vector(7 downto 0);
+    port 
+    (
+        x : in  std_logic_vector(7 downto 0);
         zero, neg, pos : out std_logic
     );
 end entity en_signed_flags;

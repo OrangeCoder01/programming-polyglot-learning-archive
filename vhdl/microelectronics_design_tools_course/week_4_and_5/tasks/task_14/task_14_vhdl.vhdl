@@ -3,7 +3,8 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity en_step_unit is
-    port (
+    port 
+    (
         x  : in  std_logic_vector(3 downto 0);
         up : in  std_logic;
         y  : out std_logic_vector(3 downto 0)
