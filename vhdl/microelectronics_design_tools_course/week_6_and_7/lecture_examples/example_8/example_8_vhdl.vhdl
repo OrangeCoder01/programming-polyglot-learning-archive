@@ -1,13 +1,28 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
-entity x is
+entity siso is
+    generic(N : positive := 16);
     port
     (
-
+        clk   : in  std_logic;
+        rst   : in  std_logic;
+        s_in  : in  std_logic;
+        s_out : out std_logic
     );
-end entity x;
+end entity siso;
 
-architecture y of x is
+architecture rtl of siso is
+    signal sig : std_logic_vector(N-1 downto 0);
+begin
+    process(clk, rst)
+    begin
+        if (rst = '1') then
+            sig <= (others => '0');
+        elsif (rising_edge(clk)) then
+            sig <= s_in & sig(N-1 downto 1);
+        end if;
+    end process;
 
-end architecture y;
+    s_out <= sig(0);
+end architecture rtl;

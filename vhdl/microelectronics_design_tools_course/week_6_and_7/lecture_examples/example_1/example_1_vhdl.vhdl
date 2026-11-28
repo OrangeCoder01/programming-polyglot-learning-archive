@@ -1,13 +1,20 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
-entity x is
+entity d_latch is
     port
     (
-
+        d, en: in std_logic;
+        q: out std_logic
     );
-end entity x;
+end entity d_latch;
 
-architecture y of x is
-
-end architecture y;
+architecture rtl of d_latch is
+    begin
+        p1: process(d, en)
+            begin
+                if(en = '1') then
+                    q <= d;
+                end if;
+            end process p1;
+end architecture rtl;
