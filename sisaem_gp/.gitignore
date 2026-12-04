@@ -1,0 +1,11 @@
+
+# PlatformIO generated files
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# VS Code local configuration
+.vscode/
+
+# Python cache
+__pycache__/
